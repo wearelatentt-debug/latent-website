@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LATENT · Proyectos</title>
+<meta name="description" content="Una selección de trabajos recientes de LATENT: campañas, animación y motion graphics.">
+<meta property="og:title" content="LATENT · Proyectos">
+<meta property="og:description" content="Campañas, animación y motion graphics.">
+<meta property="og:image" content="https://wearelatent.com/producciones/clover-motion.jpg">
+<meta property="og:url" content="https://wearelatent.com/producciones">
+<style>
+  :root{ --bg:#0f0f0f; --card:#161616; --text:#f2efe9; --mute:#9a958c; --or:#e8833a; --line:#262626; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--bg); color:var(--text); font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.5; }
+  main{ max-width:1100px; margin:0 auto; padding:3rem 1.25rem 4rem; }
+  .logo{ font-weight:900; letter-spacing:.02em; font-size:1.1rem; }
+  .dot{ color:var(--or); }
+  .lang{ display:flex; gap:.5rem; margin-top:1.25rem; }
+  .lang button{ background:none; border:1px solid #333; color:var(--mute); padding:.35rem .8rem; border-radius:999px; cursor:pointer; font:inherit; font-size:.8rem; }
+  .lang button[aria-pressed="true"]{ color:var(--text); border-color:var(--text); }
+  h1{ font-size:clamp(2rem,5vw,3rem); font-weight:700; margin:2.5rem 0 .75rem; line-height:1.1; }
+  p.lede{ color:var(--mute); max-width:58ch; }
+  section{ margin-top:3.5rem; }
+  h2{ font-size:.75rem; letter-spacing:.18em; text-transform:uppercase; color:var(--mute); font-weight:500; padding-bottom:.8rem; border-bottom:1px solid var(--line); margin-bottom:1.25rem; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; align-items:start; }
+  .card{ display:block; width:100%; background:none; border:0; color:inherit; text-align:left; cursor:pointer; font:inherit; padding:0; }
+  .card.wide{ grid-column:span 2; }
+  @media (max-width:460px){ .card.wide{ grid-column:span 1; } .grid{ grid-template-columns:1fr 1fr; } .card.wide{ grid-column:1 / -1; } }
+  .thumb{ position:relative; overflow:hidden; border-radius:6px; background:var(--card); }
+  .thumb.v{ aspect-ratio:9/16; } .thumb.h{ aspect-ratio:16/9; }
+  .thumb img,.thumb video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+  .thumb video{ opacity:0; transition:opacity .3s ease; }
+  .card:hover .thumb video.on{ opacity:1; }
+  .card:hover .thumb img{ transform:scale(1.03); }
+  .play{ position:absolute; left:12px; bottom:12px; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.92); display:grid; place-items:center; }
+  .play::after{ content:""; border-left:12px solid #111; border-top:8px solid transparent; border-bottom:8px solid transparent; margin-left:3px; }
+  .card:focus-visible{ outline:2px solid var(--or); outline-offset:4px; border-radius:6px; }
+  .meta{ padding:.6rem .1rem 0; }
+  .meta b{ display:block; font-weight:600; font-size:.95rem; }
+  .meta span{ color:var(--mute); font-size:.8rem; }
+  /* visor */
+  .viewer{ position:fixed; inset:0; background:rgba(0,0,0,.94); display:none; align-items:center; justify-content:center; z-index:10; padding:3.5rem 1rem 1rem; }
+  .viewer.open{ display:flex; }
+  .viewer video{ max-width:100%; max-height:100%; border-radius:4px; background:#000; }
+  .viewer .close{ position:absolute; top:.9rem; right:1rem; background:none; border:1px solid #444; color:var(--text); border-radius:999px; padding:.4rem .9rem; font:inherit; font-size:.85rem; cursor:pointer; }
+  footer{ margin-top:4rem; color:var(--mute); font-size:.8rem; }
+  a{ color:var(--text); }
+  [data-en]{ display:none; }
+  body.en [data-es]{ display:none; } body.en [data-en]{ display:revert; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">LATENT<span class="dot">.</span></div>
+  <div class="lang">
+    <button type="button" id="b-es" aria-pressed="true">Español</button>
+    <button type="button" id="b-en" aria-pressed="false">English</button>
+  </div>
+
+  <h1 data-es>Proyectos<span class="dot">.</span></h1>
+  <h1 data-en>Projects<span class="dot">.</span></h1>
+  <p class="lede" data-es>Una selección de trabajos recientes del estudio: campañas, animación y motion graphics. Tocá cualquier video para verlo en pantalla completa y con sonido.</p>
+  <p class="lede" data-en>A selection of recent work from the studio: campaigns, animation and motion graphics. Tap any video to watch it full screen, with sound.</p>
+
+  <section>
+    <h2><span data-es>Campañas</span><span data-en>Campaigns</span></h2>
+    <div class="grid">
+      <button class="card wide" data-video="valentino-campana">
+        <div class="thumb h"><img src="/producciones/valentino-campana.jpg" alt="" loading="lazy"><div class="play"></div></div>
+        <div class="meta"><b>Valentino</b><span data-es>Campaña · 1:00</span><span data-en>Campaign · 1:00</span></div>
+      </button>
+      <button class="card" data-video="valentino-reel">
+        <div class="thumb v"><img src="/producciones/valentino-reel.jpg" alt="" loading="lazy"><div class="play"></div></div>
+        <div class="meta"><b>Valentino</b><span data-es>Detrás de la campaña · 1:00</span><span data-en>Behind the campaign · 1:00</span></div>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <h2><span data-es>Animaciones</span><span data-en>Animation</span></h2>
+    <div class="grid">
+      <button class="card" data-video="animacion-completa">
+        <div class="thumb v"><img src="/producciones/animacion-completa.jpg" alt="" loading="lazy"><div class="play"></div></div>
+        <div class="meta"><b><span data-es>Video completo</span><span data-en>Full film</span></b><span>0:28</span></div>
+      </button>
+      <button class="card" data-video="capsula-3">
+        <div class="thumb v"><img src="/producciones/capsula-3.jpg" alt="" loading="lazy"><div class="play"></div></div>
+        <div class="meta"><b><span data-es>Cápsula 3</span><span data-en>Capsule 3</span></b><span>0:51</span></div>
+      </button>
+      <button class="card" data-video="capsula-4">
+        <div class="thumb v"><img src="/producciones/capsula-4.jpg" alt="" loading="lazy"><div class="play"></div></div>
+        <div class="meta"><b><span data-es>Cápsula 4</span><span data-en>Capsule 4</span></b><span>0:30</span></div>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Motion graphics</h2>
+    <div class="grid">
+      <button class="card wide" data-video="clover-motion">
+        <div class="thumb h"><img src="/producciones/clover-motion.jpg" alt="" loading="lazy"><div class="play"></div></div>
+        <div class="meta"><b>Clover</b><span>SaaS · 0:30</span></div>
+      </button>
+    </div>
+  </section>
+
+  <footer>LATENT · Brand Talent Studio · <a href="https://wearelatent.com">wearelatent.com</a></footer>
+</main>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Video">
+  <button class="close" id="close" type="button"><span data-es>Cerrar ✕</span><span data-en>Close ✕</span></button>
+  <video id="player" controls playsinline></video>
+</div>
+
+<script>
+  const base='/producciones/';
+  const viewer=document.getElementById('viewer'),player=document.getElementById('player');
+  let lastCard=null;
+
+  // vista previa muda al pasar el mouse (solo en compu)
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.card').forEach(card=>{
+      const thumb=card.querySelector('.thumb');let v=null;
+      card.addEventListener('mouseenter',()=>{
+        if(!v){v=document.createElement('video');v.src=base+card.dataset.video+'.mp4';v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';thumb.insertBefore(v,thumb.querySelector('.play'));}
+        v.currentTime=0;v.play().then(()=>v.classList.add('on')).catch(()=>{});
+      });
+      card.addEventListener('mouseleave',()=>{if(v){v.pause();v.classList.remove('on');}});
+    });
+  }
+
+  function open(card){
+    lastCard=card;
+    player.src=base+card.dataset.video+'.mp4';
+    player.poster=base+card.dataset.video+'.jpg';
+    player.muted=false;
+    viewer.classList.add('open');
+    document.body.style.overflow='hidden';
+    player.play().catch(()=>{});
+    // pantalla completa: iPhone usa su propio visor, el resto el modo estándar
+    if(player.webkitEnterFullscreen && !document.fullscreenEnabled){ try{player.webkitEnterFullscreen();}catch(e){} }
+    else if(viewer.requestFullscreen){ viewer.requestFullscreen().catch(()=>{}); }
+  }
+  function close(){
+    player.pause(); player.removeAttribute('src'); player.load();
+    viewer.classList.remove('open'); document.body.style.overflow='';
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    if(lastCard) lastCard.focus();
+  }
+  document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>open(c)));
+  document.getElementById('close').addEventListener('click',close);
+  viewer.addEventListener('click',e=>{ if(e.target===viewer) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && viewer.classList.contains('open')) close(); });
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement && viewer.classList.contains('open')) close(); });
+  player.addEventListener('webkitendfullscreen',close);
+
+  function setLang(l){document.body.classList.toggle('en',l==='en');document.documentElement.lang=l;
+    document.getElementById('b-es').setAttribute('aria-pressed',l==='es');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');}
+  document.getElementById('b-es').onclick=()=>setLang('es');document.getElementById('b-en').onclick=()=>setLang('en');
+  if(new URLSearchParams(location.search).get('lang')==='en')setLang('en');
+</script>
+</body>
+</html>
